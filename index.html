@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrainyAct® Pyramid — Guided Climb</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    min-height: 100vh;
+    background-color: #C8E8F5;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.26.5/babel.min.js"></script>
+<script type="text/babel">
+const { useState } = React;
+
+const LAYERS = [
+  { id: 0, title: "Central Nervous System", isBase: true, skills: [], color: "#1A4B7A", bg: "linear-gradient(135deg, #2B6CB0, #1A4B7A)", desc: "The foundation upon which all development is built. The CNS processes and integrates all sensory and motor information." },
+  { id: 1, title: "Senses", skills: ["Balance/Motion (Vestibular)", "Body Position (Proprioception)", "Light", "Sound", "Touch", "Taste", "Smell"], color: "#2E86C1", bg: "linear-gradient(135deg, #3A9BD5, #2578B5)", desc: "The raw sensory inputs that feed the central nervous system — the first building block of all higher function." },
+  { id: 2, title: "Sensory Motor", skills: ["Rhythm & Timing", "Directionality", "Laterality", "Gross Motor Movement", "Spatial Awareness"], color: "#5DADE2", bg: "linear-gradient(135deg, #6EC6F0, #4FAAD8)", desc: "Integrating sensory input with motor output. Without this layer, the brain cannot coordinate purposeful movement." },
+  { id: 3, title: "Perceptual Motor", skills: ["Eye-Hand-Foot Coordination", "Auditory Perception", "Visual Perception", "Fine Motor", "Visual Tracking"], color: "#85C1E9", bg: "linear-gradient(135deg, #A0D3F2, #72B8E8)", desc: "Refining motor output with perceptual feedback. This layer bridges raw movement with purposeful, skilled actions." },
+  { id: 4, title: "Cognitive Perceptual", skills: ["Response Time", "Reasoning", "Auditory Memory", "Visual Memory"], color: "#AED6F1", bg: "linear-gradient(135deg, #C5E3F7, #99CCF0)", desc: "Higher-order processing that connects perception to thinking — memory, reasoning, and processing speed." },
+  { id: 5, title: "Life Skills", skills: ["Academics", "Behaviors", "Social Skills", "Sports", "Music"], color: "#D6EAF8", bg: "linear-gradient(135deg, #EBF5FB, #C5E3F7)", desc: "The pinnacle — real-world abilities that depend on every layer below being strong." },
+];
+
+const BL = [{ text: "Upper Brain", range: [3, 5] }, { text: "Lower Brain", range: [0, 2] }];
+
+function App() {
+  const [cur, setCur] = useState(0);
+  const rev = [...LAYERS].reverse();
+
+  return (
+    <div style={{ minHeight: "100vh" }}>
+      <div style={{ textAlign: "center", padding: "40px 24px 0", animation: "fadeUp 0.5s ease both" }}>
+        <div style={{ display: "inline-block", fontSize: 10, textTransform: "uppercase", letterSpacing: 3, color: "#1A4B7A", fontWeight: 700, padding: "5px 16px", borderRadius: 24, background: "rgba(255,255,255,0.7)", border: "1px solid rgba(26,75,122,0.2)", fontFamily: "'Plus Jakarta Sans'" }}>BrainyAct® Pyramid of Development</div>
+        <h1 style={{ fontSize: 28, fontWeight: 800, color: "#0D2C54", margin: "14px 0 0", lineHeight: 1.25, letterSpacing: -0.5, fontFamily: "'Plus Jakarta Sans'" }}>How Each Layer Builds Upon the Last</h1>
+        <p style={{ fontSize: 14, color: "#2E6494", maxWidth: 480, margin: "10px auto 0", lineHeight: 1.6 }}>Development follows a bottom-up sequence. Each layer depends on the strength of the layers below it.</p>
+      </div>
+      <div style={{ maxWidth: 560, margin: "32px auto 0", padding: "0 20px 48px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 14, marginBottom: 28 }}>
+          <button onClick={() => setCur(Math.max(0, cur - 1))} disabled={cur === 0} style={{ border: "none", color: "#FFF", padding: "8px 18px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: cur === 0 ? "not-allowed" : "pointer", fontFamily: "'Plus Jakarta Sans'", background: cur === 0 ? "#CBD5E1" : "#1A4B7A" }}>← Down</button>
+          <div style={{ fontFamily: "'Plus Jakarta Sans'", fontWeight: 700, fontSize: 13, color: "#1A4B7A", minWidth: 100, textAlign: "center", background: "rgba(255,255,255,0.6)", borderRadius: 8, padding: "4px 10px" }}>Level {cur + 1} of {LAYERS.length}</div>
+          <button onClick={() => setCur(Math.min(LAYERS.length - 1, cur + 1))} disabled={cur === LAYERS.length - 1} style={{ border: "none", color: cur === LAYERS.length - 1 ? "#FFF" : "#1A4B7A", padding: "8px 18px", borderRadius: 10, fontSize: 13, fontWeight: 700, cursor: cur === LAYERS.length - 1 ? "not-allowed" : "pointer", fontFamily: "'Plus Jakarta Sans'", background: cur === LAYERS.length - 1 ? "#CBD5E1" : "rgba(255,255,255,0.85)", borderWidth: "1.5px", borderStyle: "solid", borderColor: "rgba(26,75,122,0.25)" }}>Up →</button>
+        </div>
+        <div style={{ position: "relative" }}>
+          <div style={{ position: "absolute", left: -36, top: 0, bottom: 0, display: "flex", flexDirection: "column", justifyContent: "center", zIndex: 5 }}>
+            {BL.map((bl, bi) => <div key={bi} style={{ writingMode: "vertical-rl", transform: "rotate(180deg)", fontFamily: "'Plus Jakarta Sans'", fontWeight: 700, fontSize: 10, letterSpacing: 2, textTransform: "uppercase", color: cur >= bl.range[0] && cur <= bl.range[1] ? "#1A4B7A" : "#4A7FA0", transition: "color 0.4s", padding: "12px 0" }}>{bl.text}</div>)}
+          </div>
+          {rev.map((layer, ri) => {
+            const i = LAYERS.length - 1 - ri; const isCur = i === cur; const isBelow = i < cur; const isAbove = i > cur;
+            const w = layer.isBase ? 100 : 55 + (LAYERS.length - 1 - i) * 9;
+            const textColor = i >= 4 ? "#0D2C54" : "#FFF";
+            const tagBg = i >= 4 ? "rgba(26,75,122,0.12)" : "rgba(255,255,255,0.2)";
+            const tagColor = i >= 4 ? "#1A4B7A" : "#FFF";
+            return (
+              <div key={layer.id} onClick={() => setCur(i)} style={{ width: w + "%", margin: "0 auto", marginBottom: layer.isBase ? 0 : 6, opacity: isCur ? 1 : isBelow ? 0.75 : 0.22, transform: isCur ? "scale(1.04)" : "scale(1)", filter: isAbove ? "grayscale(0.4) blur(0.5px)" : "none", transition: "all 0.5s cubic-bezier(0.34,1.56,0.64,1)", cursor: "pointer", position: "relative", zIndex: isCur ? 10 : 1 }}>
+                <div style={{ background: layer.bg, borderRadius: 12, padding: isCur ? "20px 22px" : "14px 20px", boxShadow: isCur ? "0 12px 36px rgba(26,75,122,0.25)" : "none", border: isCur ? "2px solid rgba(255,255,255,0.5)" : "2px solid transparent", transition: "all 0.4s ease" }}>
+                  <div style={{ fontFamily: "'Plus Jakarta Sans'", fontWeight: 800, fontSize: isCur ? 17 : (layer.isBase ? 13 : 14), color: textColor, textTransform: "uppercase", letterSpacing: layer.isBase ? 2 : 1, textShadow: i >= 4 ? "none" : "0 1px 4px rgba(0,0,0,0.4)", transition: "font-size 0.3s" }}>{layer.title}</div>
+                  {isCur && !layer.isBase && <div style={{ animation: "fadeUp 0.4s ease both", marginTop: 12, paddingTop: 10, borderTop: "1px solid rgba(255,255,255,0.25)" }}>
+                    <div style={{ fontSize: 12, color: i >= 4 ? "#2E6494" : "rgba(255,255,255,0.9)", lineHeight: 1.6, fontStyle: "italic", marginBottom: 8 }}>{layer.desc}</div>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>{layer.skills.map((s, si) => <span key={si} style={{ background: tagBg, padding: "4px 11px", borderRadius: 20, fontSize: 11, fontWeight: 500, color: tagColor, border: i >= 4 ? "1px solid rgba(26,75,122,0.2)" : "none", animation: "fadeUp 0.3s ease both " + si * 0.05 + "s" }}>{s}</span>)}</div>
+                  </div>}
+                  {isCur && layer.isBase && <div style={{ animation: "fadeUp 0.4s ease both", marginTop: 8, fontSize: 11, color: "rgba(255,255,255,1.0)", lineHeight: 1.5 }}>{layer.desc}</div>}
+                </div>
+                {isAbove && !layer.isBase && <div style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", fontSize: 14, opacity: 0.4 }}>🔒</div>}
+                {isBelow && <div style={{ position: "absolute", right: 14, top: "50%", transform: "translateY(-50%)", fontSize: 13, opacity: 0.6 }}>✓</div>}
+              </div>
+            );
+          })}
+        </div>
+        <div style={{ textAlign: "center", marginTop: 24, fontSize: 12, color: "#0D2C54", lineHeight: 1.6, background: "rgba(255,255,255,0.75)", borderRadius: 10, padding: "10px 16px" }}>
+          {cur > 0 ? <span><strong style={{ color: "#1A4B7A" }}>{LAYERS[cur].title}</strong> requires <strong style={{ color: "#1A4B7A" }}>{LAYERS[cur - 1].title}</strong>{cur > 1 && <span> → which requires {LAYERS.slice(0, cur - 1).reverse().map(l => l.title).join(" → ")}</span>}</span>
+          : <span><strong style={{ color: "#1A4B7A" }}>{LAYERS[0].title}</strong> — the foundation of everything above</span>}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>
